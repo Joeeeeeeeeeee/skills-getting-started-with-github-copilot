@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Function to fetch activities from API
   async function fetchActivities() {
     try {
-      const response = await fetch("/activities");
+      const response = await fetch("/activities", { cache: "no-store" });
       const activities = await response.json();
 
       // Clear loading message
@@ -15,7 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
       activitySelect.querySelectorAll("option:not(:first-child)").forEach((option) => option.remove());
 
       // Populate activities list
-      Object.entries(activities).forEach(([name, details]) => {
+      Object.entries(activities)
+        .sort(([nameA], [nameB]) => nameA.localeCompare(nameB))
+        .forEach(([name, details]) => {
         const activityCard = document.createElement("div");
         activityCard.className = "activity-card";
 
@@ -105,7 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 messageDiv.classList.add("hidden");
               }, 5000);
               removeButton.disabled = false;
-            });
+              });
 
             participantItem.append(participantEmail, removeButton);
             participantsList.appendChild(participantItem);
