@@ -15,9 +15,10 @@ document.addEventListener("DOMContentLoaded", () => {
       activitySelect.querySelectorAll("option:not(:first-child)").forEach((option) => option.remove());
 
       // Populate activities list
-      Object.entries(activities)
-        .sort(([nameA], [nameB]) => nameA.localeCompare(nameB))
-        .forEach(([name, details]) => {
+      const sortedActivities = Object.entries(activities).sort(([nameA], [nameB]) =>
+        nameA.localeCompare(nameB)
+      );
+      sortedActivities.forEach(([name, details]) => {
         const activityCard = document.createElement("div");
         activityCard.className = "activity-card";
 
@@ -107,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 messageDiv.classList.add("hidden");
               }, 5000);
               removeButton.disabled = false;
-              });
+            });
 
             participantItem.append(participantEmail, removeButton);
             participantsList.appendChild(participantItem);
